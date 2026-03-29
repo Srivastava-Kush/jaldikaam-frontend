@@ -1,0 +1,30 @@
+﻿@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans;
+  }
+}
+
+/* marquee component styles using utility classes for responsiveness
+   and site colors (indigo/purple) */
+
+.marquee-container {
+  @apply overflow-hidden rounded-md px-4 py-2 my-2 mx-auto w-full
+         bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600;
+  /* text color defined on spans via utilities */
+}
+
+.marquee-track {
+  @apply inline-flex gap-8 font-semibold tracking-wide whitespace-nowrap;
+  animation: marquee 14s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
